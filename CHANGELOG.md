@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.1.7](https://github.com/adambaturo/yast/compare/v0.1.6...v0.1.7) - 2026-12-06
+
+### Other
+
+- *(deps)* bump the cargo group across 1 directory with 10 updates ([#23](https://github.com/adambaturo/yast/pull/23))
+- *(deps)* bump the actions group across 1 directory with 2 updates ([#20](https://github.com/adambaturo/yast/pull/20))
+
 ## [0.1.6](https://github.com/adambaturo/yast/compare/v0.1.5...v0.1.6) - 2026-11-15
 
 ### Other
