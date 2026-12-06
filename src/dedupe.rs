@@ -432,11 +432,12 @@ mod tests {
         let planned = plan(&files, &comparison, &options, None, &Progress::hidden()).unwrap();
         // Retain both size and mtime so only the byte comparison can detect the change.
         fs::write(&files[1].path, b"changed").unwrap();
-        filetime::set_file_mtime(
-            &files[1].path,
-            filetime::FileTime::from_system_time(files[1].modified),
-        )
-        .unwrap();
+        fs::File::options()
+            .write(true)
+            .open(&files[1].path)
+            .unwrap()
+            .set_times(fs::FileTimes::new().set_modified(files[1].modified))
+            .unwrap();
         let action = act(
             root.path(),
             planned.into_iter().next().unwrap(),
