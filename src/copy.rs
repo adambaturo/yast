@@ -252,10 +252,9 @@ pub(crate) fn stage_copy(
     let count = progress.copy(source, temporary.as_file_mut())?;
     anyhow::ensure!(count == file.size, "source size changed while copying");
     ensure_unchanged(file)?;
-    filetime::set_file_mtime(
-        temporary.path(),
-        filetime::FileTime::from_system_time(file.modified),
-    )?;
+    temporary
+        .as_file()
+        .set_times(fs::FileTimes::new().set_modified(file.modified))?;
     Ok(temporary)
 }
 
